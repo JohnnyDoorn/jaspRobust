@@ -11,7 +11,7 @@ context("Robust Repeated Measures ANOVA")
   options <- list()
   options$repeatedMeasuresFactors <- list()
   options$repeatedMeasuresCells   <- list()
-  options$betweenSubjectFactors   <- list()
+  options$betweenSubjectFactors   <- ""
   options$robustMethod    <- "trimmedMeans"
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 599
@@ -20,9 +20,6 @@ context("Robust Repeated Measures ANOVA")
   options$postHocCorrectionHochberg   <- TRUE
   options$postHocCorrectionBonferroni <- FALSE
   options$postHocCorrectionHolm       <- FALSE
-  options$postHocCi <- FALSE
-  options$postHocCiLevel <- 0.95
-  options$postHocSignificanceFlag <- FALSE
   options$descriptivePlotHorizontalAxis <- ""
   options$descriptivePlotSeparateLines  <- ""
   options$descriptivePlotSeparatePlot   <- ""
@@ -48,7 +45,7 @@ test_that("Robust RM ANOVA (within only, trimmed means) main table matches", {
   options$robustMethod   <- "trimmedMeans"
   options$trimProportion <- 0.2
   options$descriptivesTable <- TRUE
-  options$postHocTerms <- list(list(components = "RMfactor"))
+  options$postHocTerms <- "RMfactor"
   options$postHocCorrectionHochberg   <- TRUE
   options$postHocCorrectionBonferroni <- TRUE
   options$postHocCorrectionHolm       <- TRUE

@@ -334,8 +334,7 @@ AncovaRobustInternal <- AncovaInternal
   postHocContainer <- createJaspContainer(title = gettext("Post Hoc Tests"))
   postHocContainer$dependOn(c(.ancovaRobustDeps, "postHocTerms",
                                "postHocCorrectionHochberg", "postHocCorrectionBonferroni",
-                               "postHocCorrectionHolm", "postHocCi", "postHocCiLevel",
-                               "postHocSignificanceFlag"))
+                               "postHocCorrectionHolm"))
   jaspResults[["postHocContainer"]] <- postHocContainer
 
   if (!ready) return()
@@ -355,19 +354,13 @@ AncovaRobustInternal <- AncovaInternal
     postHocTable$addColumnInfo(name = "contrast_B", title = " ",                  type = "string")
     postHocTable$addColumnInfo(name = "estimate",   title = gettext("Difference"), type = "number")
 
-    if (isTRUE(options$postHocCi)) {
-      ciLevel <- options$postHocCiLevel
-      ciTitle <- gettextf("%.0f%% CI", ciLevel * 100)
-      postHocTable$addColumnInfo(name = "ciLower", title = gettext("Lower"), type = "number", overtitle = ciTitle)
-      postHocTable$addColumnInfo(name = "ciUpper", title = gettext("Upper"), type = "number", overtitle = ciTitle)
-    }
+    # WRS2 computes these intervals at alpha = .05 (mcppb20 has no alpha argument), so the level is fixed
+    postHocTable$addColumnInfo(name = "ciLower", title = gettext("Lower"), type = "number", overtitle = gettextf("95%% CI"))
+    postHocTable$addColumnInfo(name = "ciUpper", title = gettext("Upper"), type = "number", overtitle = gettextf("95%% CI"))
 
     corrections <- .ancovaRobustGetPostHocCorrections(options)
     for (corrName in names(corrections))
       postHocTable$addColumnInfo(name = corrName, title = corrections[[corrName]], type = "pvalue")
-
-    if (isTRUE(options$postHocSignificanceFlag))
-      postHocTable$addColumnInfo(name = "sig", title = " ", type = "string")
 
     postHocContainer[[termName]] <- postHocTable
 
@@ -406,11 +399,6 @@ AncovaRobustInternal <- AncovaInternal
             row[[corrName]] <- phCorr$comp[i, "p.value"]
         }
 
-        if (isTRUE(options$postHocSignificanceFlag)) {
-          pVal <- comp[i, "p.value"]
-          row$sig <- ifelse(pVal < 0.001, "***", ifelse(pVal < 0.01, "**", ifelse(pVal < 0.05, "*", "")))
-        }
-
         postHocTable$addRows(row)
       }
 
@@ -436,11 +424,6 @@ AncovaRobustInternal <- AncovaInternal
 
         for (corrName in names(corrections))
           row[[corrName]] <- comp[i, "p-value"]
-
-        if (isTRUE(options$postHocSignificanceFlag)) {
-          pVal <- comp[i, "p-value"]
-          row$sig <- ifelse(pVal < 0.001, "***", ifelse(pVal < 0.01, "**", ifelse(pVal < 0.05, "*", "")))
-        }
 
         postHocTable$addRows(row)
       }

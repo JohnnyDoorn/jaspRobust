@@ -9,7 +9,6 @@ context("Robust ANOVA -- Verification project")
   options <- list()
   options$dependent       <- ""
   options$fixedFactors    <- list()
-  options$covariates      <- list()
   options$robustMethod    <- "trimmedMeans"
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 599
@@ -19,9 +18,6 @@ context("Robust ANOVA -- Verification project")
   options$postHocCorrectionHochberg   <- TRUE
   options$postHocCorrectionBonferroni <- FALSE
   options$postHocCorrectionHolm       <- FALSE
-  options$postHocCi <- FALSE
-  options$postHocCiLevel <- 0.95
-  options$postHocSignificanceFlag <- FALSE
   options$descriptivePlotHorizontalAxis <- ""
   options$descriptivePlotSeparateLines  <- ""
   options$descriptivePlotSeparatePlot   <- ""
@@ -59,8 +55,7 @@ test_that("lincon post hoc matches WRS2 vignette (anorexia)", {
   options <- .initVerifiedAnovaRobustOptions()
   options$dependent <- "Wdiff"
   options$fixedFactors <- "Treat"
-  options$postHocTerms <- list(list(components = "Treat"))
-  options$postHocCi <- TRUE
+  options$postHocTerms <- "Treat"
 
   set.seed(1)
   results <- jaspTools::runAnalysis("AnovaRobust", "anorexia.csv", options)

@@ -9,7 +9,7 @@ context("Robust Repeated Measures ANOVA -- Verification project")
   options <- list()
   options$repeatedMeasuresFactors <- list()
   options$repeatedMeasuresCells   <- list()
-  options$betweenSubjectFactors   <- list()
+  options$betweenSubjectFactors   <- ""
   options$robustMethod    <- "trimmedMeans"
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 599
@@ -18,9 +18,6 @@ context("Robust Repeated Measures ANOVA -- Verification project")
   options$postHocCorrectionHochberg   <- TRUE
   options$postHocCorrectionBonferroni <- FALSE
   options$postHocCorrectionHolm       <- FALSE
-  options$postHocCi <- FALSE
-  options$postHocCiLevel <- 0.95
-  options$postHocSignificanceFlag <- FALSE
   options$descriptivePlotHorizontalAxis <- ""
   options$descriptivePlotSeparateLines  <- ""
   options$descriptivePlotSeparatePlot   <- ""
@@ -63,7 +60,7 @@ test_that("rmmcp post hoc matches WRS2 vignette (hangover control)", {
     list(name = "time", levels = c("Time1", "Time2", "Time3"))
   )
   options$repeatedMeasuresCells <- c("Time1", "Time2", "Time3")
-  options$postHocTerms <- list(list(components = "time"))
+  options$postHocTerms <- "time"
 
   set.seed(1)
   results <- jaspTools::runAnalysis("AnovaRepeatedMeasuresRobust",

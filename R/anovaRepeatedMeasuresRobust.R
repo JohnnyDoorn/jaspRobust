@@ -60,14 +60,9 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
   bs.factors <- bs.factors[nzchar(bs.factors)]
   rm.factors <- options$repeatedMeasuresFactors
 
-  # Workaround: preloadData currently does not pass the wide-format columns into
-  # `dataset` correctly for RM analyses, so read them ourselves. Once that bug is
-  # fixed, drop the .readDataSetToEnd call and use the `dataset` argument directly.
-  dataset <- .readDataSetToEnd(
-    columns.as.numeric  = rm.vars,
-    columns.as.factor   = bs.factors,
-    exclude.na.listwise = c(rm.vars, bs.factors)
-  )
+  dataset <- .rmRobustCellsAsNumeric(dataset, rm.vars)
+  dataset <- jaspBase::excludeNaListwise(dataset, columns = c(rm.vars, bs.factors))
+  dataset <- droplevels(dataset)
 
   longData <- try(
     .shortToLong(dataset, rm.factors, rm.vars, bs.factors,
@@ -79,19 +74,35 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
 }
 
 
+# The RM cells field sends no types, so with preloadData a cell column that is ordinal or nominal in the data
+# reaches R as a factor whose levels are its labels. Labels that are numbers (by default the label of 3 is "3") are
+# used as the values. Text labels (3 = "often") hide the values, so ask for the column to be set to Scale instead of
+# reading the labels as missing. As jaspAnova's .rmCellsAsNumeric(); can go once the RM cells option carries types.
+.rmRobustCellsAsNumeric <- function(dataset, cells) {
+  for (cell in intersect(cells, names(dataset))) {
+    if (!is.factor(dataset[[cell]]))
+      next
+
+    values <- suppressWarnings(as.numeric(as.character(dataset[[cell]])))
+    if (anyNA(values[!is.na(dataset[[cell]])]))
+      .quitAnalysis(gettextf("The repeated measures cell %s has labels that are not numbers. Set its type to Scale in the data, so that its values are used.",
+                             decodeColNames(cell)))
+
+    dataset[[cell]] <- values
+  }
+  return(dataset)
+}
+
+
 # ---- Error checking ----
 
 .rmRobustCheckErrors <- function(longData, dataset, options, ready) {
   if (!ready) return()
 
   nRMFactors <- length(options$repeatedMeasuresFactors)
-  nBSFactors <- length(options$betweenSubjectFactors)
 
   if (nRMFactors > 1)
     .quitAnalysis(gettext("Robust repeated measures ANOVA currently supports only one within-subjects factor."))
-
-  if (nBSFactors > 1)
-    .quitAnalysis(gettext("Robust repeated measures ANOVA currently supports at most one between-subjects factor."))
 }
 
 
@@ -104,7 +115,8 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
   method    <- options$robustMethod
   tr        <- options$trimProportion
   nboot     <- options$bootstrapSamples
-  hasBetween <- length(options$betweenSubjectFactors) > 0
+  # betweenSubjectFactors holds a single variable; it is "" when none is assigned
+  hasBetween <- options[["betweenSubjectFactors"]] != ""
 
   # Median-based robust RM ANOVA has no clean WRS2 analogue. The QML hides the
   # option, but the value can persist from a prior non-RM analysis, so guard
@@ -122,7 +134,7 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
     # Mixed design: between + within — use bwtrim / sppba+sppbb+sppbi.
     # WRS2 uses non-standard evaluation for `id`, so alias the subject column to
     # a stable name and reference it unquoted.
-    bsFactor <- options$betweenSubjectFactors[[1]]
+    bsFactor <- options[["betweenSubjectFactors"]]
     formula  <- as.formula(paste0("`", depVar, "` ~ `", bsFactor, "` * `", rmFactorName, "`"))
     longData$id <- longData[[subjectVar]]
 
@@ -238,7 +250,7 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
     rmTable$addRows(.rmRobustWithinRow(rmFactorName, res, showDf))
 
   } else if (designType == "mixed") {
-    bsFactor     <- options$betweenSubjectFactors[[1]]
+    bsFactor     <- options[["betweenSubjectFactors"]]
     rmFactorName <- options$repeatedMeasuresFactors[[1]]$name
     intName      <- paste(bsFactor, "\u273B", rmFactorName)
 
@@ -437,13 +449,8 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
 
     postHocContainer[[termName]] <- postHocTable
 
-    # Post hoc only available for within-subjects factor
-    isWithinFactor <- length(variables) == 1 && variables[1] == rmFactorName
-
-    if (!isWithinFactor) {
-      postHocTable$addFootnote(gettext("Robust post hoc tests are only available for within-subjects factors."))
-      next
-    }
+    # The post hoc terms come from repeatedMeasuresFactors only, and the analysis allows one RM factor,
+    # so every term is that factor. Its name is not compared: the form encodes the factor name but not the term.
 
     y      <- longData[[depVar]]
     groups <- longData[[rmFactorName]]
@@ -569,7 +576,7 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
 
     addLines <- !(horizontalAxis %in% unlist(options[["betweenSubjectFactors"]]))
     horiz <- if (!is.null(options$rainCloudHorizontalDisplay) && options$rainCloudHorizontalDisplay) TRUE else FALSE
-    p <- try(jaspTTests::.descriptivesPlotsRainCloudFill(plotData, depVar, horizontalAxis, depVar, horizontalAxis, addLines, horiz, NULL))
+    p <- try(jaspTTests::.descriptivesPlotsRainCloudFill(plotData, depVar, horizontalAxis, options[["rainCloudYAxisLabel"]], horizontalAxis, addLines, horiz, NULL))
     if (isTryError(p))
       plotObj$setError(.extractErrorMessage(p))
     else
