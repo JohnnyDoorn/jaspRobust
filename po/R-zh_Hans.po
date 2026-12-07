@@ -1,0 +1,360 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspRobust 0.97.0\n"
+"POT-Creation-Date: 2026-10-05 14:34\n"
+"PO-Revision-Date: 2026-11-01 08:51+0000\n"
+"Last-Translator: Shun Wang <shuonwang@gmail.com>\n"
+"Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
+"projects/jasp/jasprobust-r/zh_Hans/>\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.11.dev0\n"
+
+msgid "Robust ANCOVA requires a factor with exactly 2 levels, but '%1$s' has %2$d levels."
+msgstr "稳健协方差分析要求因子恰好有 2 个水平，但“%1$s”有 %2$d 个水平。"
+
+msgid "Robust ANCOVA failed: %s"
+msgstr "稳健协方差分析失败：%s"
+
+msgid "Robust ANOVA with trimmed means supports at most 3 factors."
+msgstr "使用修剪均值的稳健方差分析最多支持 3 个因子。"
+
+msgid "Bootstrap robust ANOVA is currently only supported for one-way designs."
+msgstr "Bootstrap 稳健方差分析目前仅支持单因素设计。"
+
+msgid "Robust ANOVA with medians supports at most 2 factors."
+msgstr "使用中位数的稳健方差分析最多支持 2 个因子。"
+
+msgid "Robust ANOVA failed: %s"
+msgstr "稳健方差分析失败：%s"
+
+msgid "Robust ANCOVA"
+msgstr "稳健协方差分析"
+
+msgid "Covariate Value"
+msgstr "协变量值"
+
+msgid "n (Group 1)"
+msgstr "n（第 1 组）"
+
+msgid "n (Group 2)"
+msgstr "n（第 2 组）"
+
+msgid "Δ Trimmed Mean"
+msgstr "Δ 修剪均值"
+
+msgid "SE"
+msgstr "标准误"
+
+msgid "Lower"
+msgstr "下限"
+
+msgid "95%% CI"
+msgstr "95%% 置信区间"
+
+msgid "Upper"
+msgstr "上界"
+
+msgid "Test Statistic"
+msgstr "检验统计量"
+
+msgid "p"
+msgstr "p"
+
+msgid "Group 1: %1$s; Group 2: %2$s"
+msgstr "第 1 组：%1$s；第 2 组：%2$s"
+
+msgid "Bootstrap ANCOVA with trimmed means (%.0f%% trimming, %d bootstrap samples)."
+msgstr "使用修剪均值的 Bootstrap 协方差分析（%.0f%% 修剪，%d 个 Bootstrap 样本）。"
+
+msgid "Trimmed means compared using %.0f%% trimming."
+msgstr "使用 %.0f%% 修剪比较修剪均值。"
+
+msgid "Wilcox, R. (2012). Introduction to Robust Estimation and Hypothesis Testing (3rd ed.). Elsevier."
+msgstr ""
+"Wilcox, R. (2012). Introduction to Robust Estimation and Hypothesis Testing "
+"(3rd ed.). Elsevier."
+
+msgid "Robust ANOVA"
+msgstr "稳健方差分析"
+
+msgid "df1"
+msgstr "df1"
+
+msgid "df2"
+msgstr "df2"
+
+msgid "ξ"
+msgstr "ξ"
+
+msgid "Var. Explained"
+msgstr "解释方差"
+
+msgid "Effect"
+msgstr "效应"
+
+msgid "Critical Value"
+msgstr "临界值"
+
+msgid "Heteroscedastic one-way ANOVA for trimmed means (%.0f%% trimming)."
+msgstr "修剪均值的异方差单因素方差分析（%.0f%% 修剪）。"
+
+msgid "ξ denotes the explanatory measure of effect size."
+msgstr "ξ 表示解释性效应量。"
+
+msgid "Percentile t-bootstrap one-way ANOVA for trimmed means (%.0f%% trimming, %d bootstrap samples)."
+msgstr ""
+"修剪均值的百分位 t-Bootstrap 单因素方差分析（%.0f%% 修剪，%d 个 Bootstrap 样"
+"本）。"
+
+msgid "Heteroscedastic one-way ANOVA for medians."
+msgstr "中位数的异方差单因素方差分析。"
+
+msgid "Two-way ANOVA for trimmed means (%.0f%% trimming)."
+msgstr "修剪均值的双因素方差分析（%.0f%% 修剪）。"
+
+msgid "Two-way ANOVA for medians."
+msgstr "中位数的双因素方差分析。"
+
+msgid "Three-way ANOVA for trimmed means (%.0f%% trimming)."
+msgstr "修剪均值的三因素方差分析（%.0f%% 修剪）。"
+
+msgid "Post Hoc Tests"
+msgstr "事后检验"
+
+msgid "Post Hoc Comparisons - %s"
+msgstr "事后比较 - %s"
+
+msgid "Difference"
+msgstr "差值"
+
+msgid "%.0f%% CI"
+msgstr "%.0f%% 置信区间"
+
+msgid "Could not compute post hoc comparisons for %s."
+msgstr "无法计算 %s 的事后比较。"
+
+msgid "Post hoc comparisons are not available for the medians method."
+msgstr "中位数方法不提供事后比较。"
+
+msgid "p<sub>Hochberg</sub>"
+msgstr "p<sub>Hochberg</sub>"
+
+msgid "p<sub>Bonf</sub>"
+msgstr "p<sub>Bonf</sub>"
+
+msgid "p<sub>Holm</sub>"
+msgstr "p<sub>Holm</sub>"
+
+msgid "Descriptives"
+msgstr "描述统计"
+
+msgid "Variable"
+msgstr "变量"
+
+msgid "Robust Effect Sizes"
+msgstr "稳健效应量"
+
+msgid "ξ is the Algina-Keselman-Penfield robust standardised mean difference (WRS2::akp.effect)."
+msgstr "ξ 是 Algina-Keselman-Penfield 稳健标准化均值差（WRS2::akp.effect）。"
+
+msgid "Robust effect sizes are only computed for one-way designs."
+msgstr "稳健效应量仅对单因素设计计算。"
+
+msgid "Need at least two factor levels to compute pairwise effect sizes."
+msgstr "计算成对效应量至少需要两个因子水平。"
+
+msgid "Descriptives Plots"
+msgstr "描述统计图"
+
+msgid "Raincloud Plots"
+msgstr "雨云图"
+
+msgid "Error while loading data: %s"
+msgstr "加载数据时出错：%s"
+
+msgid "Robust repeated measures ANOVA currently supports only one within-subjects factor."
+msgstr "稳健重复测量方差分析目前仅支持一个组内因子。"
+
+msgid "Robust repeated measures ANOVA currently supports at most one between-subjects factor."
+msgstr "稳健重复测量方差分析目前最多支持一个组间因子。"
+
+msgid "Median-based robust analysis is not currently supported for repeated measures designs. Please select Trimmed Means or Trimmed Means + Bootstrap."
+msgstr ""
+"重复测量设计目前不支持基于中位数的稳健分析。请选择修剪均值或修剪均值 + "
+"Bootstrap。"
+
+msgid "Bootstrap mixed RM ANOVA failed:\n%s"
+msgstr ""
+"Bootstrap 混合重复测量方差分析失败：\n"
+"%s"
+
+msgid "Mixed RM ANOVA failed: %s"
+msgstr "混合重复测量方差分析失败：%s"
+
+msgid "Robust RM ANOVA failed: %s"
+msgstr "稳健重复测量方差分析失败：%s"
+
+msgid "Robust Repeated Measures ANOVA"
+msgstr "稳健重复测量方差分析"
+
+msgid "Bootstrap with trimmed means (%.0f%% trimming, %d bootstrap samples)."
+msgstr "使用修剪均值的 Bootstrap（%.0f%% 修剪，%d 个 Bootstrap 样本）。"
+
+msgid "Reject H₀ if the test statistic exceeds the critical value %.3f (α = .05); no p-value is reported by this bootstrap procedure."
+msgstr ""
+"如果检验统计量超过临界值 %.3f（α = .05），则拒绝 H₀；此 Bootstrap 过程不报告 "
+"p 值。"
+
+msgid "Trimmed means (%.0f%% trimming)."
+msgstr "修剪均值（%.0f%% 修剪）。"
+
+msgid "Robust post hoc tests are only available for within-subjects factors."
+msgstr "稳健事后检验仅适用于组内因子。"
+
+msgid "Post hoc tests failed: %s"
+msgstr "事后检验失败：%s"
+
+msgid "Percentage Bend"
+msgstr "百分位弯曲"
+
+msgid "Winsorized"
+msgstr "Winsorized"
+
+msgid "Robust"
+msgstr "稳健"
+
+msgid "%s Correlation"
+msgstr "%s 相关"
+
+msgid "r"
+msgstr "r"
+
+msgid "t"
+msgstr "t"
+
+msgid "n"
+msgstr "n"
+
+msgid "two-sided"
+msgstr "双侧"
+
+msgid "greater"
+msgstr "大于"
+
+msgid "less"
+msgstr "小于"
+
+msgid "Alternative hypothesis: %s."
+msgstr "备择假设：%s。"
+
+msgid "Computation failed for %1$s - %2$s: %3$s"
+msgstr "%1$s - %2$s 的计算失败：%3$s"
+
+msgid "%s ***"
+msgstr "%s ***"
+
+msgid "%s **"
+msgstr "%s **"
+
+msgid "%s *"
+msgstr "%s *"
+
+msgid "* p < .05, ** p < .01, *** p < .001"
+msgstr "* p < .05, ** p < .01, *** p < .001"
+
+msgid "Scatter Plots"
+msgstr "散点图"
+
+msgid "%1$s - %2$s"
+msgstr "%1$s - %2$s"
+
+msgid "Plotting failed: %s"
+msgstr "绘图失败：%s"
+
+msgid "Trimmed Mean"
+msgstr "修剪均值"
+
+msgid "Median"
+msgstr "中位数"
+
+msgid "Winsorized SD"
+msgstr "Winsorized 标准差"
+
+msgid "MAD"
+msgstr "MAD"
+
+msgid "Trimmed Mean shown without trimming because the medians method is selected."
+msgstr "由于选择了中位数方法，显示的修剪均值未进行修剪。"
+
+msgid "Trimmed Mean and Winsorized SD use %.0f%% trimming."
+msgstr "修剪均值和 Winsorized 标准差使用 %.0f%% 修剪。"
+
+msgid "Robust regression failed: %s"
+msgstr "稳健回归失败：%s"
+
+msgid "Robust Regression Coefficients"
+msgstr "稳健回归系数"
+
+msgid "Term"
+msgstr "项"
+
+msgid "Estimate"
+msgstr "估计值"
+
+msgid "Std. Error"
+msgstr "标准误"
+
+msgid "%s%% CI"
+msgstr "%s%% 置信区间"
+
+msgid "Huber M-estimation"
+msgstr "Huber M 估计"
+
+msgid "Bisquare M-estimation"
+msgstr "Bisquare M 估计"
+
+msgid "MM-estimation"
+msgstr "MM 估计"
+
+msgid "M-estimation"
+msgstr "M 估计"
+
+msgid "Method: %s. P-values computed via Wald test."
+msgstr "方法：%s。p 值通过 Wald 检验计算。"
+
+msgid "Model Summary"
+msgstr "模型摘要"
+
+msgid "Residual Scale"
+msgstr "残差尺度"
+
+msgid "Downweighted Obs."
+msgstr "降权观测"
+
+msgid "Converged"
+msgstr "已收敛"
+
+msgid "Residuals vs. Fitted"
+msgstr "残差与拟合值"
+
+msgid "Fitted values"
+msgstr "拟合值"
+
+msgid "Residuals"
+msgstr "残差"
+
+msgid "Q-Q Plot of Residuals"
+msgstr "残差 Q-Q 图"
+
+msgid "Robust Weights"
+msgstr "稳健权重"
+
+msgid "Observation"
+msgstr "观测"
+
+msgid "Weight"
+msgstr "权重"
