@@ -41,6 +41,4 @@ Section
 		CheckBox { name: "postHocCorrectionBonferroni";		label: qsTr("Bonferroni");	info: qsTr("This correction is considered conservative. The risk of Type I error is reduced, however the statistical power decreases as well.")			}
 		CheckBox { name: "postHocCorrectionHolm";			label: qsTr("Holm");		info: qsTr("Also called sequential Bonferroni, and considered less conservative than the Bonferroni method.")				}
 	}
-
-	// Classical.PostHocDisplay{}
 }

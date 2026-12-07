@@ -8,7 +8,6 @@ context("Robust ANOVA")
   options <- list()
   options$dependent       <- ""
   options$fixedFactors    <- list()
-  options$covariates      <- list()
   options$robustMethod    <- "trimmedMeans"
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 599
@@ -18,9 +17,6 @@ context("Robust ANOVA")
   options$postHocCorrectionHochberg   <- TRUE
   options$postHocCorrectionBonferroni <- FALSE
   options$postHocCorrectionHolm       <- FALSE
-  options$postHocCi <- TRUE
-  options$postHocCiLevel <- 0.95
-  options$postHocSignificanceFlag <- FALSE
   options$descriptivePlotHorizontalAxis <- ""
   options$descriptivePlotSeparateLines  <- ""
   options$descriptivePlotSeparatePlot   <- ""
@@ -48,9 +44,6 @@ test_that("Robust ANOVA (trimmed means, one-way) main table matches", {
   options$postHocCorrectionHochberg   <- TRUE
   options$postHocCorrectionBonferroni <- TRUE
   options$postHocCorrectionHolm       <- TRUE
-  options$postHocCi <- TRUE
-  options$postHocCiLevel <- 0.95
-  options$postHocSignificanceFlag <- TRUE
 
   set.seed(1)
   results <- jaspTools::runAnalysis("AnovaRobust", "debug.csv", options)
@@ -87,19 +80,19 @@ test_that("Robust ANOVA (trimmed means, one-way) main table matches", {
   table <- results[["results"]][["postHocContainer"]][["collection"]][["postHocContainer_facFive"]][["data"]]
   jaspTools::expect_equal_tables(table,
     list(-0.881524711001107, 0.872900185667774, 1, 2, -0.00431226266666668,
-         1, 0.98795944123868, 1, "", -1.46631427367234, 0.501385285172341,
-         1, 3, -0.48246449425, 1, 0.98795944123868, 1, "", -0.928122865869736,
+         1, 0.98795944123868, 1, -1.46631427367234, 0.501385285172341,
+         1, 3, -0.48246449425, 1, 0.98795944123868, 1, -0.928122865869736,
          0.904365864036403, 1, 4, -0.0118785009166667, 1, 0.98795944123868,
-         1, "", -1.22913386774226, 0.678115777242264, 1, 5, -0.27550904525,
-         1, 0.98795944123868, 1, "", -1.34242531699602, 0.386120853829355,
-         2, 3, -0.478152231583333, 1, 0.98795944123868, 1, "", -0.78511203830219,
+         1, -1.22913386774226, 0.678115777242264, 1, 5, -0.27550904525,
+         1, 0.98795944123868, 1, -1.34242531699602, 0.386120853829355,
+         2, 3, -0.478152231583333, 1, 0.98795944123868, 1, -0.78511203830219,
          0.76997956180219, 2, 4, -0.00756623825000002, 1, 0.98795944123868,
-         1, "", -1.0973231801822, 0.554929615015536, 2, 5, -0.271196782583333,
-         1, 0.98795944123868, 1, "", -0.433660997855105, 1.37483298452177,
-         3, 4, 0.470585993333333, 1, 0.98795944123868, 1, "", -0.735476513223632,
+         1, -1.0973231801822, 0.554929615015536, 2, 5, -0.271196782583333,
+         1, 0.98795944123868, 1, -0.433660997855105, 1.37483298452177,
+         3, 4, 0.470585993333333, 1, 0.98795944123868, 1, -0.735476513223632,
          1.14938741122363, 3, 5, 0.206955449, 1, 0.98795944123868, 1,
-         "", -1.1327217886924, 0.605460700025734, 4, 5, -0.263630544333333,
-         1, 0.98795944123868, 1, ""))
+         -1.1327217886924, 0.605460700025734, 4, 5, -0.263630544333333,
+         1, 0.98795944123868, 1))
 })
 
 # ---- One-way, bootstrap trimmed means ------------------------------------

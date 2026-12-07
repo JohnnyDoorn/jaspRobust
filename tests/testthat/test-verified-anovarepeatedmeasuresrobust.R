@@ -18,9 +18,6 @@ context("Robust Repeated Measures ANOVA -- Verification project")
   options$postHocCorrectionHochberg   <- TRUE
   options$postHocCorrectionBonferroni <- FALSE
   options$postHocCorrectionHolm       <- FALSE
-  options$postHocCi <- FALSE
-  options$postHocCiLevel <- 0.95
-  options$postHocSignificanceFlag <- FALSE
   options$descriptivePlotHorizontalAxis <- ""
   options$descriptivePlotSeparateLines  <- ""
   options$descriptivePlotSeparatePlot   <- ""
