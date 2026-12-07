@@ -44,7 +44,7 @@ test_that("Robust ANOVA (trimmed means, one-way) main table matches", {
   options$trimProportion  <- 0.2
   options$descriptivesTable <- TRUE
   options$effectSizeTable   <- TRUE
-  options$postHocTerms <- list(list(components = "facFive"))
+  options$postHocTerms <- "facFive"
   options$postHocCorrectionHochberg   <- TRUE
   options$postHocCorrectionBonferroni <- TRUE
   options$postHocCorrectionHolm       <- TRUE
@@ -111,7 +111,7 @@ test_that("Robust ANOVA (bootstrap one-way) main table matches", {
   options$robustMethod    <- "trimmedMeansBootstrap"
   options$trimProportion  <- 0.2
   options$bootstrapSamples <- 199
-  options$postHocTerms <- list(list(components = "facFive"))
+  options$postHocTerms <- "facFive"
 
   set.seed(1)
   results <- jaspTools::runAnalysis("AnovaRobust", "debug.csv", options)

@@ -85,13 +85,9 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
   if (!ready) return()
 
   nRMFactors <- length(options$repeatedMeasuresFactors)
-  nBSFactors <- length(options$betweenSubjectFactors)
 
   if (nRMFactors > 1)
     .quitAnalysis(gettext("Robust repeated measures ANOVA currently supports only one within-subjects factor."))
-
-  if (nBSFactors > 1)
-    .quitAnalysis(gettext("Robust repeated measures ANOVA currently supports at most one between-subjects factor."))
 }
 
 
@@ -104,7 +100,8 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
   method    <- options$robustMethod
   tr        <- options$trimProportion
   nboot     <- options$bootstrapSamples
-  hasBetween <- length(options$betweenSubjectFactors) > 0
+  # betweenSubjectFactors holds a single variable; it is "" when none is assigned
+  hasBetween <- options[["betweenSubjectFactors"]] != ""
 
   # Median-based robust RM ANOVA has no clean WRS2 analogue. The QML hides the
   # option, but the value can persist from a prior non-RM analysis, so guard
@@ -122,7 +119,7 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
     # Mixed design: between + within — use bwtrim / sppba+sppbb+sppbi.
     # WRS2 uses non-standard evaluation for `id`, so alias the subject column to
     # a stable name and reference it unquoted.
-    bsFactor <- options$betweenSubjectFactors[[1]]
+    bsFactor <- options[["betweenSubjectFactors"]]
     formula  <- as.formula(paste0("`", depVar, "` ~ `", bsFactor, "` * `", rmFactorName, "`"))
     longData$id <- longData[[subjectVar]]
 
@@ -238,7 +235,7 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
     rmTable$addRows(.rmRobustWithinRow(rmFactorName, res, showDf))
 
   } else if (designType == "mixed") {
-    bsFactor     <- options$betweenSubjectFactors[[1]]
+    bsFactor     <- options[["betweenSubjectFactors"]]
     rmFactorName <- options$repeatedMeasuresFactors[[1]]$name
     intName      <- paste(bsFactor, "\u273B", rmFactorName)
 
@@ -437,13 +434,8 @@ AnovaRepeatedMeasuresRobustInternal <- AnovaRepeatedMeasuresInternal
 
     postHocContainer[[termName]] <- postHocTable
 
-    # Post hoc only available for within-subjects factor
-    isWithinFactor <- length(variables) == 1 && variables[1] == rmFactorName
-
-    if (!isWithinFactor) {
-      postHocTable$addFootnote(gettext("Robust post hoc tests are only available for within-subjects factors."))
-      next
-    }
+    # The post hoc terms come from repeatedMeasuresFactors only, and the analysis allows one RM factor,
+    # so every term is that factor. Its name is not compared: the form encodes the factor name but not the term.
 
     y      <- longData[[depVar]]
     groups <- longData[[rmFactorName]]

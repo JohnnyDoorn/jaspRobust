@@ -59,7 +59,7 @@ test_that("lincon post hoc matches WRS2 vignette (anorexia)", {
   options <- .initVerifiedAnovaRobustOptions()
   options$dependent <- "Wdiff"
   options$fixedFactors <- "Treat"
-  options$postHocTerms <- list(list(components = "Treat"))
+  options$postHocTerms <- "Treat"
   options$postHocCi <- TRUE
 
   set.seed(1)
